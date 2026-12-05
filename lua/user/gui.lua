@@ -5,12 +5,14 @@ M.cmpHighlight = {
     copilot = '@string',
     vsnip = '@module',
     supermaven = '@string',
+    strudel = '@function',
   },
   menu = {
     copilot = '@string',
     nvim_lsp = '@label',
     vsnip = '@module',
     supermaven = '@label',
+    strudel = '@function',
   },
 }
 

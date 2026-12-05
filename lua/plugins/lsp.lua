@@ -25,6 +25,20 @@ return {
     -- native typescript 7 server; install with :MasonInstall tsc
     -- upstream config already enables all inlay hints via settings['js/ts']
     vim.lsp.config('tsc', commonOpts)
+    -- STRUDEL ===========================================================
+    -- .str/.std files are filetype javascript, but a JS server knows none of
+    -- Strudel's globals; completion there comes from user/strudel_cmp.
+    -- Not calling on_dir keeps the server off the buffer.
+    for _, server in ipairs({ 'denols', 'tsc' }) do
+      local upstream = vim.lsp.config[server].root_dir
+      vim.lsp.config(server, {
+        root_dir = function(bufnr, on_dir)
+          if not require('user.functions').isStrudelFile(bufnr) then
+            upstream(bufnr, on_dir)
+          end
+        end,
+      })
+    end
     -- SHADERS ==========================================================
     -- too many errors for vulkan that don't matter to me
     -- require('lspconfig').glslls.setup({})

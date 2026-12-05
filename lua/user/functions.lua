@@ -159,8 +159,18 @@ local function find_eslint_root()
   end
 end
 
+-- Strudel live-coding files. strudel.nvim gives them filetype 'javascript',
+-- so the extension is the only reliable way to tell them apart.
+M.strudelExtensions = { 'str', 'std' }
+
+M.isStrudelFile = function(bufnr)
+  local ext = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(bufnr or 0), ':e')
+  return vim.tbl_contains(M.strudelExtensions, ext)
+end
+
 M.lint = function(linter)
-  if MySettings.linter then
+  -- eslint has no config for loose .str files and flags Strudel's globals.
+  if MySettings.linter and not M.isStrudelFile() then
     local opts = {}
     local ft = vim.bo.filetype
     if

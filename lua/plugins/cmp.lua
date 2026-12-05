@@ -21,6 +21,7 @@ return {
     local userGui = require('user.gui')
 
     local cmp = require('cmp')
+    cmp.register_source('strudel', require('user.strudel_cmp').new())
     cmp.setup({
 
       preselect = cmp.PreselectMode.None,
@@ -39,6 +40,7 @@ return {
         format = function(entry, vim_item)
           vim_item.kind = userGui.kind[vim_item.kind]
           vim_item.menu = ({
+            strudel = '[strudel]',
             nvim_lsp = '[lsp]',
             path = '[path]',
             vsnip = '[snippet]',
@@ -56,6 +58,7 @@ return {
         end,
       },
       sources = {
+        { name = 'strudel' }, -- only in .str/.std buffers
         { name = 'vsnip' },
         { name = 'nvim_lsp' },
         { name = 'supermaven' },
